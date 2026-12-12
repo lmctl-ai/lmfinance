@@ -2,6 +2,15 @@
 
 lmfinance is a static lmscript `_lmcode_` host embedding QuantLib: yield curves, bonds, swaps, options, Greeks, risk and calibration in one executable.
 
+## Relationships
+
+```repo-map
+repo: lmctl-ai/lmfinance
+depends_on: lmctl-ai/lmcode-cpp, lmctl-ai/lmplot
+dependents: lmctl-ai/lmgallery, lmctlhq/interpreters
+```
+
+
 ## Start here
 
 Read `durable-memory/index.md` first (60-second takeover, document map, SDK pin), then only the chapters relevant to your task.
