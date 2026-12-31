@@ -92,7 +92,7 @@ ok "schema matches the registrations in cpp/main.cpp"
 "$HOST" --lmcode-schema --json >"$WORK/schema.json" || fail "embedded schema print"
 cmp -s "$WORK/schema.json" schema/lmfinance.dsl.json || fail "embedded schema differs from schema/lmfinance.dsl.json"
 ok "--lmcode-schema --json prints byte-identical embedded schema bytes"
-# The registry includes the vendored standard library (206 built-in signatures); the host schema declares only its own members.
+# The registry includes the vendored standard library (226 built-in signatures); the host schema declares only its own members.
 "$HOST" --lmcode-signatures >"$WORK/registry-signatures.txt"
 "$LMSCRIPT" --lmcode-signatures cpp/std/lmcode-std.schema.json >"$WORK/standard-signatures.txt"
 python3 - "$WORK" <<'PYHOST' || fail "standard signature surface differs from the vendored std schema"
@@ -101,12 +101,12 @@ import sys
 work = Path(sys.argv[1])
 registry = set((work / "registry-signatures.txt").read_text().splitlines())
 standard = set((work / "standard-signatures.txt").read_text().splitlines())
-assert len(standard) == 206, len(standard)
+assert len(standard) == 226, len(standard)
 assert standard <= registry, "registry lacks standard signatures"
 (work / "host-signatures.txt").write_bytes("".join(line + "\n" for line in sorted(registry - standard)).encode("utf-8"))
 PYHOST
 diff -u <("$LMSCRIPT" --lmcode-signatures schema/lmfinance.dsl.json --without-std) "$WORK/host-signatures.txt" || fail "host/compiler signatures differ"
-ok "host registry matches compiler signatures (206 standard built-ins excluded)"
+ok "host registry matches compiler signatures (226 standard built-ins excluded)"
 "$HOST" --notices | grep -q "QuantLib" || fail "--notices missing third-party text"
 "$HOST" --notices >"$WORK/notices.txt" || fail "--notices"
 for n in "Makoto Matsumoto" "University of Chicago" "Boost C++ Libraries"; do
